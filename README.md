@@ -228,14 +228,7 @@ flutter test
 
 ## Screenshots & Screen Recording
 
-> Add your device captures here before submission:
-> - `docs/screenshots/01_loading.png`
-> - `docs/screenshots/02_empty.png`
-> - `docs/screenshots/03_error.png`
-> - `docs/screenshots/04_notices.png`
-> - `docs/screenshots/05_opened_in_place.png`
-> - `docs/screenshots/06_save_failed_rollback.png`
-> - `docs/demo_30s.mp4`
+https://github.com/user-attachments/assets/0dc4f370-5fd3-4086-ba65-0fe01f848f8f
 
 ---
 
@@ -261,6 +254,7 @@ flutter test
 - Add subtle haptic feedback on swipe-to-toggle and semantic screen-reader announcements when the unread count changes.
 
 ---
+
 
 ## AI Usage Log
 

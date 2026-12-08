@@ -124,31 +124,68 @@ class NoticeCard extends StatelessWidget {
                                           letterSpacing: -0.15,
                                         ),
                                       ),
-                                      SizedBox(height: spacing.xs + 1),
-                                      Row(
+                                      SizedBox(height: spacing.xs + 2),
+                                      Wrap(
+                                        spacing: spacing.sm,
+                                        runSpacing: spacing.xs,
+                                        crossAxisAlignment:
+                                            WrapCrossAlignment.center,
                                         children: [
-                                          Icon(
-                                            Icons.schedule_rounded,
-                                            size: 13,
-                                            color: colors.inkMuted.withValues(
-                                              alpha: 0.78,
-                                            ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Icon(
+                                                Icons.schedule_rounded,
+                                                size: 13,
+                                                color: colors.inkMuted
+                                                    .withValues(alpha: 0.78),
+                                              ),
+                                              SizedBox(width: spacing.xs),
+                                              Text(
+                                                _formatPublishedTime(
+                                                  notice.publishedAt,
+                                                ),
+                                                style: textTheme.bodySmall
+                                                    ?.copyWith(
+                                                      fontSize: 12.5,
+                                                      color: isUnread
+                                                          ? colors.inkMuted
+                                                          : colors.inkMuted
+                                                                .withValues(
+                                                                  alpha: 0.75,
+                                                                ),
+                                                    ),
+                                              ),
+                                            ],
                                           ),
-                                          SizedBox(width: spacing.xs),
-                                          Flexible(
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 7,
+                                              vertical: 2,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: isUnread
+                                                  ? colors.bodyPanel
+                                                  : colors.borderRead
+                                                        .withValues(
+                                                          alpha: 0.55,
+                                                        ),
+                                              borderRadius:
+                                                  BorderRadius.circular(6),
+                                            ),
                                             child: Text(
-                                              '${_formatPublishedTime(notice.publishedAt)} · ${notice.category.localizationKey.tr()}',
-                                              overflow: TextOverflow.ellipsis,
-                                              style: textTheme.bodySmall
-                                                  ?.copyWith(
-                                                    fontSize: 12.5,
-                                                    color: isUnread
-                                                        ? colors.inkMuted
-                                                        : colors.inkMuted
-                                                              .withValues(
-                                                                alpha: 0.75,
-                                                              ),
-                                                  ),
+                                              notice.category.localizationKey
+                                                  .tr(),
+                                              style: TextStyle(
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.w600,
+                                                color: isUnread
+                                                    ? colors.inkMuted
+                                                    : colors.inkMuted
+                                                          .withValues(
+                                                            alpha: 0.72,
+                                                          ),
+                                              ),
                                             ),
                                           ),
                                         ],

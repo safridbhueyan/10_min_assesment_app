@@ -92,8 +92,13 @@ abstract final class AppTheme {
         ),
         actionTextColor: colors.snackbarAction,
         behavior: SnackBarBehavior.floating,
+        elevation: 6,
+        insetPadding: EdgeInsets.symmetric(
+          horizontal: spacing.lg,
+          vertical: spacing.md,
+        ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(spacing.md),
+          borderRadius: BorderRadius.circular(spacing.md + 2),
         ),
       ),
       dividerTheme: DividerThemeData(

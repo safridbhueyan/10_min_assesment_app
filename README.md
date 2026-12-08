@@ -105,3 +105,5 @@ Screens and presentation providers **never** import from `features/notices/data/
 
 
 # 10_min_assesment_app
+
+https://github.com/user-attachments/assets/0dc4f370-5fd3-4086-ba65-0fe01f848f8f

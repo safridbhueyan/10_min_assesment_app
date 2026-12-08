@@ -48,6 +48,7 @@ class NoticesScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: 64,
         titleSpacing: spacing.lg,
         title: Row(
           mainAxisSize: MainAxisSize.min,
@@ -57,12 +58,13 @@ class NoticesScreen extends ConsumerWidget {
               SizedBox(width: spacing.sm),
               Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: spacing.sm,
-                  vertical: 2,
+                  horizontal: spacing.sm + 1,
+                  vertical: 3,
                 ),
                 decoration: BoxDecoration(
                   color: colors.primarySoft,
                   borderRadius: BorderRadius.circular(spacing.chipRadius),
+                  border: Border.all(color: colors.borderUnread, width: 0.8),
                 ),
                 child: Text(
                   '${state.unreadCount}',
@@ -77,66 +79,51 @@ class NoticesScreen extends ConsumerWidget {
           ],
         ),
         actions: [
-          if (state.notices.hasValue && state.hasAnyNotices)
-            TextButton(
-              onPressed: canMarkAllRead ? controller.markAllAsRead : null,
-              child: Text(
-                'mark_all_read'.tr(),
-                style: TextStyle(
-                  color: canMarkAllRead ? colors.primary : colors.inkMuted,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          IconButton(
+          _HeaderIconChip(
             tooltip: 'language_toggle_tooltip'.tr(),
-            onPressed: () {
+            onTap: () {
               final nextLocale = isBangla
                   ? const Locale('en')
                   : const Locale('bn');
               context.setLocale(nextLocale);
             },
-            icon: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              decoration: BoxDecoration(
-                border: Border.all(color: colors.borderUnread),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                isBangla ? 'lang_en_short'.tr() : 'lang_bn_short'.tr(),
-                style: TextStyle(
-                  color: colors.ink,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                ),
+            child: Text(
+              isBangla ? 'lang_en_short'.tr() : 'lang_bn_short'.tr(),
+              style: TextStyle(
+                color: colors.ink,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
-          IconButton(
+          SizedBox(width: spacing.sm),
+          _HeaderIconChip(
             tooltip: 'theme_toggle_tooltip'.tr(),
-            onPressed: () => ref
+            onTap: () => ref
                 .read(appThemeModeProvider.notifier)
                 .toggle(Theme.of(context).brightness),
-            icon: Icon(
+            child: Icon(
               isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-              size: 20,
+              size: 18,
               color: colors.inkMuted,
             ),
           ),
-          IconButton(
+          SizedBox(width: spacing.sm),
+          _HeaderIconChip(
             tooltip: 'debug_tooltip'.tr(),
-            onPressed: () => _openDebugSheet(context),
-            icon: Badge(
+            isHighlighted: hasArmedFault,
+            onTap: () => _openDebugSheet(context),
+            child: Badge(
               isLabelVisible: hasArmedFault,
               backgroundColor: colors.danger,
               child: Icon(
                 Icons.tune_rounded,
-                size: 20,
+                size: 18,
                 color: hasArmedFault ? colors.primary : colors.inkMuted,
               ),
             ),
           ),
-          SizedBox(width: spacing.xs),
+          SizedBox(width: spacing.lg),
         ],
       ),
       body: SafeArea(
@@ -162,6 +149,12 @@ class NoticesScreen extends ConsumerWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                _UnreadSummaryBar(
+                  unreadCount: state.unreadCount,
+                  canMarkAllRead: canMarkAllRead,
+                  isMarkingAllRead: state.isMarkingAllRead,
+                  onMarkAllRead: controller.markAllAsRead,
+                ),
                 NoticeFilterBar(
                   readFilter: state.readFilter,
                   selectedCategory: state.selectedCategory,
@@ -257,6 +250,7 @@ class NoticesScreen extends ConsumerWidget {
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      backgroundColor: context.appColors.background,
       builder: (_) => const DebugFaultSheet(),
     );
   }
@@ -323,5 +317,162 @@ class NoticesScreen extends ConsumerWidget {
     };
 
     messenger.showSnackBar(snackBar);
+  }
+}
+
+class _HeaderIconChip extends StatelessWidget {
+  const _HeaderIconChip({
+    required this.tooltip,
+    required this.onTap,
+    required this.child,
+    this.isHighlighted = false,
+  });
+
+  final String tooltip;
+  final VoidCallback onTap;
+  final Widget child;
+  final bool isHighlighted;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.appColors;
+
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: isHighlighted ? colors.primarySoft : colors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(
+            color: isHighlighted ? colors.primary : colors.borderRead,
+          ),
+        ),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(10),
+          child: SizedBox(width: 36, height: 36, child: Center(child: child)),
+        ),
+      ),
+    );
+  }
+}
+
+class _UnreadSummaryBar extends StatelessWidget {
+  const _UnreadSummaryBar({
+    required this.unreadCount,
+    required this.canMarkAllRead,
+    required this.isMarkingAllRead,
+    required this.onMarkAllRead,
+  });
+
+  final int unreadCount;
+  final bool canMarkAllRead;
+  final bool isMarkingAllRead;
+  final VoidCallback onMarkAllRead;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final spacing = context.appSpacing;
+    final hasUnread = unreadCount > 0;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        spacing.lg,
+        spacing.xs,
+        spacing.lg,
+        spacing.sm,
+      ),
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: spacing.md + 2,
+          vertical: spacing.sm + 2,
+        ),
+        decoration: BoxDecoration(
+          gradient: hasUnread
+              ? LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  colors: [colors.primarySoft, colors.surface],
+                )
+              : null,
+          color: hasUnread ? null : colors.surface,
+          borderRadius: BorderRadius.circular(spacing.iconBoxRadius + 2),
+          border: Border.all(
+            color: hasUnread ? colors.borderUnread : colors.borderRead,
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              hasUnread
+                  ? Icons.notifications_active_rounded
+                  : Icons.check_circle_rounded,
+              size: 18,
+              color: hasUnread ? colors.primary : colors.inkMuted,
+            ),
+            SizedBox(width: spacing.sm),
+            Expanded(
+              child: Text(
+                hasUnread
+                    ? 'unread_badge'.tr(namedArgs: {'count': '$unreadCount'})
+                    : 'empty_unread_title'.tr(),
+                style: TextStyle(
+                  color: hasUnread ? colors.ink : colors.inkMuted,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            if (hasUnread)
+              Material(
+                color: colors.surface,
+                shape: StadiumBorder(
+                  side: BorderSide(color: colors.borderUnread),
+                ),
+                child: InkWell(
+                  onTap: canMarkAllRead ? onMarkAllRead : null,
+                  customBorder: const StadiumBorder(),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: spacing.md,
+                      vertical: spacing.xs + 2,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (isMarkingAllRead)
+                          SizedBox(
+                            width: 13,
+                            height: 13,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: colors.primary,
+                            ),
+                          )
+                        else
+                          Icon(
+                            Icons.done_all_rounded,
+                            size: 15,
+                            color: colors.primary,
+                          ),
+                        SizedBox(width: spacing.xs + 2),
+                        Text(
+                          'mark_all_read'.tr(),
+                          style: TextStyle(
+                            color: colors.primary,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
   }
 }

@@ -111,3 +111,5 @@ Prompts used during development (in order):
    > use my folder architecture the one i use for other fluter project and maek this [full Notice 101 brief, mock JSON data, and 2 wireframe images] dont use setstate use riverpod for state maegment
 2. **Prompt 2**:
    > do it
+3. **Prompt 3**:
+   > make the design bit more apealing

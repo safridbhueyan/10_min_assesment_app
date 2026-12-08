@@ -35,7 +35,7 @@ class NoticeFilterBar extends StatelessWidget {
         spacing.lg,
         spacing.xs,
         spacing.lg,
-        spacing.sm,
+        spacing.md,
       ),
       child: Wrap(
         spacing: spacing.sm,
@@ -59,12 +59,21 @@ class NoticeFilterBar extends StatelessWidget {
           ])
             _FilterPill(
               label: category.localizationKey.tr(),
+              icon: _iconForCategory(category),
               selected: selectedCategory == category,
               onTap: () => onToggleCategory(category),
             ),
         ],
       ),
     );
+  }
+
+  IconData _iconForCategory(NoticeCategory category) {
+    return switch (category) {
+      NoticeCategory.exams => Icons.campaign_outlined,
+      NoticeCategory.classes => Icons.videocam_outlined,
+      NoticeCategory.general => Icons.description_outlined,
+    };
   }
 }
 
@@ -73,12 +82,14 @@ class _FilterPill extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.icon,
     this.badgeCount,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final IconData? icon;
   final int? badgeCount;
 
   @override
@@ -86,57 +97,82 @@ class _FilterPill extends StatelessWidget {
     final colors = context.appColors;
     final spacing = context.appSpacing;
 
-    return Material(
-      color: selected ? colors.primary : colors.surface,
-      shape: StadiumBorder(
-        side: BorderSide(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      curve: Curves.easeOut,
+      decoration: BoxDecoration(
+        color: selected ? colors.primary : colors.surface,
+        borderRadius: BorderRadius.circular(spacing.chipRadius),
+        border: Border.all(
           color: selected ? colors.primary : colors.borderUnread,
           width: 1,
         ),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        customBorder: const StadiumBorder(),
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: spacing.md,
-            vertical: spacing.sm - 1,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                label,
-                style: TextStyle(
-                  color: selected ? Colors.white : colors.ink,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
+        boxShadow: selected
+            ? [
+                BoxShadow(
+                  color: colors.primary.withValues(alpha: 0.24),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
                 ),
-              ),
-              if (badgeCount != null) ...[
-                SizedBox(width: spacing.xs + 2),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 1,
+              ]
+            : const [],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(spacing.chipRadius),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(spacing.chipRadius),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: spacing.md + 2,
+              vertical: spacing.sm,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(
+                    icon,
+                    size: 15,
+                    color: selected ? Colors.white : colors.inkMuted,
                   ),
-                  decoration: BoxDecoration(
-                    color: selected
-                        ? Colors.white.withValues(alpha: 0.22)
-                        : colors.primarySoft,
-                    borderRadius: BorderRadius.circular(10),
+                  SizedBox(width: spacing.xs + 1),
+                ],
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: selected ? Colors.white : colors.ink,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.1,
                   ),
-                  child: Text(
-                    '$badgeCount',
-                    style: TextStyle(
-                      color: selected ? Colors.white : colors.primary,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
+                ),
+                if (badgeCount != null) ...[
+                  SizedBox(width: spacing.xs + 2),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 1.5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: selected
+                          ? Colors.white.withValues(alpha: 0.24)
+                          : colors.primarySoft,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      '$badgeCount',
+                      style: TextStyle(
+                        color: selected ? Colors.white : colors.primary,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
-                ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

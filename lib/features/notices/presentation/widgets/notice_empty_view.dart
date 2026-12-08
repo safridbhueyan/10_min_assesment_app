@@ -33,13 +33,31 @@ class NoticeEmptyView extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      width: 88,
-                      height: 88,
+                      padding: EdgeInsets.all(spacing.md),
                       decoration: BoxDecoration(
-                        color: colors.primarySoft,
+                        color: colors.primarySoft.withValues(alpha: 0.45),
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(icon, size: 40, color: colors.primary),
+                      child: Container(
+                        width: 76,
+                        height: 76,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              colors.primarySoft,
+                              colors.primaryGradientEnd,
+                            ],
+                          ),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: colors.borderUnread,
+                            width: 1,
+                          ),
+                        ),
+                        child: Icon(icon, size: 36, color: colors.primary),
+                      ),
                     ),
                     SizedBox(height: spacing.lg),
                     Text(
@@ -49,11 +67,11 @@ class NoticeEmptyView extends StatelessWidget {
                     ),
                     SizedBox(height: spacing.sm),
                     ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 260),
+                      constraints: const BoxConstraints(maxWidth: 270),
                       child: Text(
                         subtitle,
                         textAlign: TextAlign.center,
-                        style: textTheme.bodySmall,
+                        style: textTheme.bodySmall?.copyWith(height: 1.5),
                       ),
                     ),
                   ],

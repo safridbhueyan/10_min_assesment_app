@@ -31,6 +31,10 @@ class NoticeCard extends StatelessWidget {
     final languageCode = context.locale.languageCode;
     final isUnread = !notice.isRead;
 
+    final borderColor = isExpanded
+        ? colors.primary.withValues(alpha: 0.55)
+        : (isUnread ? colors.borderUnread : colors.borderRead);
+
     return Dismissible(
       key: ValueKey('dismiss_${notice.id}'),
       direction: DismissDirection.horizontal,
@@ -56,12 +60,21 @@ class NoticeCard extends StatelessWidget {
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOut,
         decoration: BoxDecoration(
-          color: isUnread ? colors.surface : colors.surfaceRead,
+          color: isUnread || isExpanded ? colors.surface : colors.surfaceRead,
           borderRadius: BorderRadius.circular(spacing.cardRadius),
           border: Border.all(
-            color: isUnread ? colors.borderUnread : colors.borderRead,
-            width: isUnread ? 1.25 : 1,
+            color: borderColor,
+            width: isUnread || isExpanded ? 1.25 : 1,
           ),
+          boxShadow: isUnread || isExpanded
+              ? [
+                  BoxShadow(
+                    color: colors.cardShadow,
+                    blurRadius: isExpanded ? 16 : 10,
+                    offset: Offset(0, isExpanded ? 6 : 3),
+                  ),
+                ]
+              : const [],
         ),
         child: Material(
           color: Colors.transparent,
@@ -69,172 +82,268 @@ class NoticeCard extends StatelessWidget {
           child: InkWell(
             onTap: onTap,
             borderRadius: BorderRadius.circular(spacing.cardRadius),
-            child: Padding(
-              padding: EdgeInsets.all(spacing.md),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      _CategoryIconBox(
-                        category: notice.category,
-                        isUnread: isUnread,
-                      ),
-                      SizedBox(width: spacing.md),
-                      Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(spacing.cardRadius),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      width: isUnread ? 4 : 0,
+                      color: colors.primary,
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.all(spacing.md + 2),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                if (isUnread)
-                                  Padding(
-                                    padding: EdgeInsets.only(
-                                      top: 6,
-                                      right: spacing.xs + 2,
-                                    ),
-                                    child: Container(
-                                      width: 7,
-                                      height: 7,
-                                      decoration: BoxDecoration(
-                                        color: colors.primary,
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
-                                  ),
+                                _CategoryIconBox(
+                                  category: notice.category,
+                                  isUnread: isUnread,
+                                ),
+                                SizedBox(width: spacing.md),
                                 Expanded(
-                                  child: Text(
-                                    notice.titleForLocale(languageCode),
-                                    style: textTheme.titleMedium?.copyWith(
-                                      fontWeight: isUnread
-                                          ? FontWeight.w700
-                                          : FontWeight.w500,
-                                      color: isUnread
-                                          ? colors.ink
-                                          : colors.inkMuted,
-                                    ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        notice.titleForLocale(languageCode),
+                                        style: textTheme.titleMedium?.copyWith(
+                                          fontWeight: isUnread
+                                              ? FontWeight.w700
+                                              : FontWeight.w500,
+                                          color: isUnread
+                                              ? colors.ink
+                                              : colors.inkMuted,
+                                          letterSpacing: -0.15,
+                                        ),
+                                      ),
+                                      SizedBox(height: spacing.xs + 1),
+                                      Row(
+                                        children: [
+                                          Icon(
+                                            Icons.schedule_rounded,
+                                            size: 13,
+                                            color: colors.inkMuted.withValues(
+                                              alpha: 0.78,
+                                            ),
+                                          ),
+                                          SizedBox(width: spacing.xs),
+                                          Flexible(
+                                            child: Text(
+                                              '${_formatPublishedTime(notice.publishedAt)} · ${notice.category.localizationKey.tr()}',
+                                              overflow: TextOverflow.ellipsis,
+                                              style: textTheme.bodySmall
+                                                  ?.copyWith(
+                                                    fontSize: 12.5,
+                                                    color: isUnread
+                                                        ? colors.inkMuted
+                                                        : colors.inkMuted
+                                                              .withValues(
+                                                                alpha: 0.75,
+                                                              ),
+                                                  ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
+                                ),
+                                SizedBox(width: spacing.sm),
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    if (isUnread)
+                                      Container(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: spacing.sm + 1,
+                                          vertical: 3.5,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: colors.primarySoft,
+                                          borderRadius: BorderRadius.circular(
+                                            spacing.chipRadius,
+                                          ),
+                                          border: Border.all(
+                                            color: colors.borderUnread,
+                                            width: 0.8,
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Container(
+                                              width: 6,
+                                              height: 6,
+                                              decoration: BoxDecoration(
+                                                color: colors.primary,
+                                                shape: BoxShape.circle,
+                                              ),
+                                            ),
+                                            const SizedBox(width: 5),
+                                            Text(
+                                              'new_badge'.tr(),
+                                              style: TextStyle(
+                                                color: colors.primary,
+                                                fontSize: 11.5,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    if (isPending)
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                          top: spacing.xs,
+                                        ),
+                                        child: SizedBox(
+                                          width: 14,
+                                          height: 14,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: colors.primary,
+                                          ),
+                                        ),
+                                      )
+                                    else
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                          top: isUnread ? spacing.xs : 0,
+                                        ),
+                                        child: AnimatedRotation(
+                                          turns: isExpanded ? 0.5 : 0,
+                                          duration: const Duration(
+                                            milliseconds: 200,
+                                          ),
+                                          child: Icon(
+                                            Icons.keyboard_arrow_down_rounded,
+                                            size: 20,
+                                            color: isExpanded
+                                                ? colors.primary
+                                                : colors.inkMuted.withValues(
+                                                    alpha: 0.7,
+                                                  ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
                                 ),
                               ],
                             ),
-                            SizedBox(height: spacing.xs),
-                            Text(
-                              '${_formatPublishedTime(notice.publishedAt)} · ${notice.category.localizationKey.tr()}',
-                              style: textTheme.bodySmall?.copyWith(
-                                color: isUnread
-                                    ? colors.inkMuted
-                                    : colors.inkMuted.withValues(alpha: 0.78),
+                            AnimatedCrossFade(
+                              firstChild: const SizedBox.shrink(),
+                              secondChild: Padding(
+                                padding: EdgeInsets.only(top: spacing.md),
+                                child: Container(
+                                  width: double.infinity,
+                                  padding: EdgeInsets.all(spacing.md),
+                                  decoration: BoxDecoration(
+                                    color: colors.bodyPanel,
+                                    borderRadius: BorderRadius.circular(
+                                      spacing.iconBoxRadius,
+                                    ),
+                                    border: Border.all(
+                                      color: colors.borderRead,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        notice.bodyForLocale(languageCode),
+                                        style: textTheme.bodyMedium?.copyWith(
+                                          color: colors.ink,
+                                          height: 1.55,
+                                        ),
+                                      ),
+                                      if (notice.hasAttachment) ...[
+                                        SizedBox(height: spacing.md),
+                                        Material(
+                                          color: colors.surface,
+                                          shape: StadiumBorder(
+                                            side: BorderSide(
+                                              color: colors.borderUnread,
+                                            ),
+                                          ),
+                                          child: InkWell(
+                                            onTap: () => onAttachmentTap(
+                                              notice.attachmentLabelForLocale(
+                                                languageCode,
+                                              ),
+                                            ),
+                                            customBorder: const StadiumBorder(),
+                                            child: Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                horizontal: spacing.md,
+                                                vertical: spacing.sm - 1,
+                                              ),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Icon(
+                                                    Icons.attach_file_rounded,
+                                                    size: 16,
+                                                    color: colors.primary,
+                                                  ),
+                                                  SizedBox(
+                                                    width: spacing.xs + 2,
+                                                  ),
+                                                  Flexible(
+                                                    child: Text(
+                                                      notice
+                                                          .attachmentLabelForLocale(
+                                                            languageCode,
+                                                          ),
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      style: TextStyle(
+                                                        color: colors.primary,
+                                                        fontSize: 13,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  SizedBox(
+                                                    width: spacing.xs + 2,
+                                                  ),
+                                                  Icon(
+                                                    Icons.open_in_new_rounded,
+                                                    size: 14,
+                                                    color: colors.primary
+                                                        .withValues(alpha: 0.8),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                ),
                               ),
+                              crossFadeState: isExpanded
+                                  ? CrossFadeState.showSecond
+                                  : CrossFadeState.showFirst,
+                              duration: const Duration(milliseconds: 220),
                             ),
                           ],
                         ),
                       ),
-                      SizedBox(width: spacing.sm),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          if (isUnread)
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: spacing.sm,
-                                vertical: 3,
-                              ),
-                              decoration: BoxDecoration(
-                                color: colors.primarySoft,
-                                borderRadius: BorderRadius.circular(
-                                  spacing.chipRadius,
-                                ),
-                              ),
-                              child: Text(
-                                'new_badge'.tr(),
-                                style: TextStyle(
-                                  color: colors.primary,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                          if (isPending)
-                            Padding(
-                              padding: EdgeInsets.only(top: spacing.xs),
-                              child: SizedBox(
-                                width: 14,
-                                height: 14,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: colors.primary,
-                                ),
-                              ),
-                            )
-                          else
-                            Padding(
-                              padding: EdgeInsets.only(
-                                top: isUnread ? spacing.xs : 0,
-                              ),
-                              child: AnimatedRotation(
-                                turns: isExpanded ? 0.5 : 0,
-                                duration: const Duration(milliseconds: 200),
-                                child: Icon(
-                                  Icons.keyboard_arrow_down_rounded,
-                                  size: 20,
-                                  color: colors.inkMuted,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  AnimatedCrossFade(
-                    firstChild: const SizedBox.shrink(),
-                    secondChild: Padding(
-                      padding: EdgeInsets.only(top: spacing.md),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Divider(),
-                          SizedBox(height: spacing.md),
-                          Text(
-                            notice.bodyForLocale(languageCode),
-                            style: textTheme.bodyMedium?.copyWith(
-                              color: colors.ink,
-                            ),
-                          ),
-                          if (notice.hasAttachment) ...[
-                            SizedBox(height: spacing.md),
-                            ActionChip(
-                              avatar: Icon(
-                                Icons.attach_file_rounded,
-                                size: 16,
-                                color: colors.primary,
-                              ),
-                              label: Text(
-                                notice.attachmentLabelForLocale(languageCode),
-                                style: TextStyle(
-                                  color: colors.primary,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              backgroundColor: colors.primarySoft,
-                              side: BorderSide(color: colors.borderUnread),
-                              shape: const StadiumBorder(),
-                              onPressed: () => onAttachmentTap(
-                                notice.attachmentLabelForLocale(languageCode),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
                     ),
-                    crossFadeState: isExpanded
-                        ? CrossFadeState.showSecond
-                        : CrossFadeState.showFirst,
-                    duration: const Duration(milliseconds: 220),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -275,12 +384,17 @@ class _CategoryIconBox extends StatelessWidget {
     };
 
     return Container(
-      width: 44,
-      height: 44,
+      width: 46,
+      height: 46,
       decoration: BoxDecoration(
-        color: isUnread
-            ? colors.primarySoft
-            : colors.borderRead.withValues(alpha: 0.6),
+        gradient: isUnread
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [colors.primarySoft, colors.primaryGradientEnd],
+              )
+            : null,
+        color: isUnread ? null : colors.borderRead.withValues(alpha: 0.65),
         borderRadius: BorderRadius.circular(spacing.iconBoxRadius),
       ),
       child: Icon(
@@ -288,7 +402,7 @@ class _CategoryIconBox extends StatelessWidget {
         size: 22,
         color: isUnread
             ? colors.primary
-            : colors.inkMuted.withValues(alpha: 0.7),
+            : colors.inkMuted.withValues(alpha: 0.65),
       ),
     );
   }
@@ -316,6 +430,7 @@ class _SwipeBackground extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.primarySoft,
         borderRadius: BorderRadius.circular(spacing.cardRadius),
+        border: Border.all(color: colors.borderUnread),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

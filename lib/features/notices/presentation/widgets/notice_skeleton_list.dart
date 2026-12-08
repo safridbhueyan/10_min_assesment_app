@@ -32,78 +32,104 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {
+        final t = Curves.easeInOut.transform(_controller.value);
         final fillColor = Color.lerp(
           colors.skeletonBase,
           colors.skeletonHighlight,
-          _controller.value,
+          t,
         )!;
 
         return ListView.separated(
-          padding: EdgeInsets.symmetric(
-            horizontal: spacing.lg,
-            vertical: spacing.md,
+          padding: EdgeInsets.fromLTRB(
+            spacing.lg,
+            spacing.md,
+            spacing.lg,
+            spacing.xl,
           ),
           physics: const NeverScrollableScrollPhysics(),
           itemCount: widget.itemCount,
           separatorBuilder: (_, _) => SizedBox(height: spacing.md),
-          itemBuilder: (context, _) =>
-              _SkeletonRow(fillColor: fillColor, spacing: spacing),
+          itemBuilder: (context, index) => _SkeletonCard(
+            fillColor: fillColor,
+            titleWidthFactor: index.isEven ? 0.84 : 0.72,
+            subtitleWidthFactor: index.isEven ? 0.52 : 0.44,
+          ),
         );
       },
     );
   }
 }
 
-class _SkeletonRow extends StatelessWidget {
-  const _SkeletonRow({required this.fillColor, required this.spacing});
+class _SkeletonCard extends StatelessWidget {
+  const _SkeletonCard({
+    required this.fillColor,
+    required this.titleWidthFactor,
+    required this.subtitleWidthFactor,
+  });
 
   final Color fillColor;
-  final dynamic spacing;
+  final double titleWidthFactor;
+  final double subtitleWidthFactor;
 
   @override
   Widget build(BuildContext context) {
-    final appSpacing = context.appSpacing;
+    final colors = context.appColors;
+    final spacing = context.appSpacing;
 
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: appSpacing.xs),
+    return Container(
+      padding: EdgeInsets.all(spacing.md + 2),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(spacing.cardRadius),
+        border: Border.all(color: colors.borderRead),
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            width: 52,
-            height: 52,
+            width: 48,
+            height: 48,
             decoration: BoxDecoration(
               color: fillColor,
-              borderRadius: BorderRadius.circular(appSpacing.iconBoxRadius),
+              borderRadius: BorderRadius.circular(spacing.iconBoxRadius),
             ),
           ),
-          SizedBox(width: appSpacing.md),
+          SizedBox(width: spacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 FractionallySizedBox(
-                  widthFactor: 0.88,
+                  widthFactor: titleWidthFactor,
                   child: Container(
                     height: 14,
                     decoration: BoxDecoration(
                       color: fillColor,
-                      borderRadius: BorderRadius.circular(appSpacing.sm),
+                      borderRadius: BorderRadius.circular(spacing.sm),
                     ),
                   ),
                 ),
-                SizedBox(height: appSpacing.sm),
+                SizedBox(height: spacing.sm),
                 FractionallySizedBox(
-                  widthFactor: 0.56,
+                  widthFactor: subtitleWidthFactor,
                   child: Container(
-                    height: 12,
+                    height: 11,
                     decoration: BoxDecoration(
                       color: fillColor,
-                      borderRadius: BorderRadius.circular(appSpacing.sm),
+                      borderRadius: BorderRadius.circular(spacing.sm),
                     ),
                   ),
                 ),
               ],
+            ),
+          ),
+          SizedBox(width: spacing.sm),
+          Container(
+            width: 42,
+            height: 22,
+            decoration: BoxDecoration(
+              color: fillColor,
+              borderRadius: BorderRadius.circular(spacing.chipRadius),
             ),
           ),
         ],

@@ -21,7 +21,7 @@ class DebugFaultSheet extends ConsumerWidget {
       child: Padding(
         padding: EdgeInsets.fromLTRB(
           spacing.lg,
-          spacing.sm,
+          spacing.xs,
           spacing.lg,
           spacing.xl,
         ),
@@ -29,39 +29,98 @@ class DebugFaultSheet extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('debug_title'.tr(), style: textTheme.titleLarge),
-            SizedBox(height: spacing.xs),
-            Text('debug_subtitle'.tr(), style: textTheme.bodySmall),
-            SizedBox(height: spacing.md),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              activeTrackColor: colors.primary,
-              title: Text('debug_fail_next_load'.tr()),
-              subtitle: Text('debug_fail_next_load_desc'.tr()),
-              value: faultState.failNextLoadOnce,
-              onChanged: faultNotifier.setFailNextLoadOnce,
+            Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: colors.primarySoft,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(
+                    Icons.tune_rounded,
+                    size: 20,
+                    color: colors.primary,
+                  ),
+                ),
+                SizedBox(width: spacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('debug_title'.tr(), style: textTheme.titleLarge),
+                      SizedBox(height: spacing.xs / 2),
+                      Text('debug_subtitle'.tr(), style: textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              activeTrackColor: colors.primary,
-              title: Text('debug_fail_next_save'.tr()),
-              subtitle: Text('debug_fail_next_save_desc'.tr()),
-              value: faultState.failNextSaveOnce,
-              onChanged: faultNotifier.setFailNextSaveOnce,
+            SizedBox(height: spacing.lg),
+            Container(
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(spacing.cardRadius),
+                border: Border.all(color: colors.borderRead),
+              ),
+              child: Column(
+                children: [
+                  SwitchListTile.adaptive(
+                    activeTrackColor: colors.primary,
+                    title: Text(
+                      'debug_fail_next_load'.tr(),
+                      style: textTheme.titleMedium?.copyWith(fontSize: 15),
+                    ),
+                    subtitle: Text(
+                      'debug_fail_next_load_desc'.tr(),
+                      style: textTheme.bodySmall,
+                    ),
+                    value: faultState.failNextLoadOnce,
+                    onChanged: faultNotifier.setFailNextLoadOnce,
+                  ),
+                  const Divider(),
+                  SwitchListTile.adaptive(
+                    activeTrackColor: colors.primary,
+                    title: Text(
+                      'debug_fail_next_save'.tr(),
+                      style: textTheme.titleMedium?.copyWith(fontSize: 15),
+                    ),
+                    subtitle: Text(
+                      'debug_fail_next_save_desc'.tr(),
+                      style: textTheme.bodySmall,
+                    ),
+                    value: faultState.failNextSaveOnce,
+                    onChanged: faultNotifier.setFailNextSaveOnce,
+                  ),
+                  const Divider(),
+                  SwitchListTile.adaptive(
+                    activeTrackColor: colors.primary,
+                    title: Text(
+                      'debug_force_empty'.tr(),
+                      style: textTheme.titleMedium?.copyWith(fontSize: 15),
+                    ),
+                    subtitle: Text(
+                      'debug_force_empty_desc'.tr(),
+                      style: textTheme.bodySmall,
+                    ),
+                    value: faultState.forceEmptyOnce,
+                    onChanged: faultNotifier.setForceEmptyOnce,
+                  ),
+                ],
+              ),
             ),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              activeTrackColor: colors.primary,
-              title: Text('debug_force_empty'.tr()),
-              subtitle: Text('debug_force_empty_desc'.tr()),
-              value: faultState.forceEmptyOnce,
-              onChanged: faultNotifier.setForceEmptyOnce,
-            ),
-            SizedBox(height: spacing.md),
+            SizedBox(height: spacing.lg),
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
-                icon: const Icon(Icons.restore_rounded),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: colors.ink,
+                  side: BorderSide(color: colors.borderUnread),
+                  padding: EdgeInsets.symmetric(vertical: spacing.md),
+                  shape: const StadiumBorder(),
+                ),
+                icon: const Icon(Icons.restore_rounded, size: 18),
                 label: Text('debug_reset_read_state'.tr()),
                 onPressed: () {
                   Navigator.of(context).pop();

@@ -21,16 +21,27 @@ class NoticeErrorView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 88,
-              height: 88,
+              padding: EdgeInsets.all(spacing.md),
               decoration: BoxDecoration(
-                color: colors.dangerSoft,
+                color: colors.dangerSoft.withValues(alpha: 0.5),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                Icons.warning_amber_rounded,
-                size: 40,
-                color: colors.danger,
+              child: Container(
+                width: 76,
+                height: 76,
+                decoration: BoxDecoration(
+                  color: colors.dangerSoft,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: colors.danger.withValues(alpha: 0.2),
+                    width: 1,
+                  ),
+                ),
+                child: Icon(
+                  Icons.warning_amber_rounded,
+                  size: 36,
+                  color: colors.danger,
+                ),
               ),
             ),
             SizedBox(height: spacing.lg),
@@ -41,15 +52,19 @@ class NoticeErrorView extends StatelessWidget {
             ),
             SizedBox(height: spacing.sm),
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 260),
+              constraints: const BoxConstraints(maxWidth: 270),
               child: Text(
                 'error_subtitle'.tr(),
                 textAlign: TextAlign.center,
-                style: textTheme.bodySmall,
+                style: textTheme.bodySmall?.copyWith(height: 1.5),
               ),
             ),
             SizedBox(height: spacing.xl),
-            FilledButton(onPressed: onRetry, child: Text('retry'.tr())),
+            FilledButton.icon(
+              onPressed: onRetry,
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: Text('retry'.tr()),
+            ),
           ],
         ),
       ),

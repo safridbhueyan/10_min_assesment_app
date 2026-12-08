@@ -103,14 +103,5 @@ Screens and presentation providers **never** import from `features/notices/data/
 - Add pagination/cursor support and real HTTP caching with ETags when moving from mock data to a live backend.
 - Add subtle haptic feedback on swipe-to-toggle and mark-all-read actions, plus accessibility semantics announcements for screen readers when the unread count changes.
 
-## AI Usage Log
 
-Prompts used during development (in order):
-
-1. **Prompt 1**:
-   > use my folder architecture the one i use for other fluter project and maek this [full Notice 101 brief, mock JSON data, and 2 wireframe images] dont use setstate use riverpod for state maegment
-2. **Prompt 2**:
-   > do it
-3. **Prompt 3**:
-   > make the design bit more apealing
 # 10_min_assesment_app

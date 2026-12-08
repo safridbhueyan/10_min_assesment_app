@@ -107,7 +107,6 @@ void main() {
       final afterRead = await repo.fetchNotices();
       expect(afterRead.firstWhere((n) => n.id == 'n_001').isRead, isTrue);
 
-      // Simulate app restart with a brand new adapter & repository reading SharedPreferences.
       final restartedRepo = createRepository();
       final afterRestart = await restartedRepo.fetchNotices();
       expect(afterRestart.firstWhere((n) => n.id == 'n_001').isRead, isTrue);

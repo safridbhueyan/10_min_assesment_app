@@ -10,14 +10,6 @@ import 'notice_local_datasource.dart';
 
 typedef AssetStringLoader = Future<String> Function(String path);
 
-/// Dio [HttpClientAdapter] implementing the Notice 101 Mock API:
-/// - GET  /notices
-/// - GET  /notices?filter=unread
-/// - POST /notices/{id}/read
-/// - POST /notices/{id}/unread
-/// - POST /notices/read-all
-///
-/// Keeps read flags in memory and hydrates them from local storage on first load.
 class MockNoticeApiAdapter implements HttpClientAdapter {
   MockNoticeApiAdapter({
     required this._localDataSource,
@@ -39,7 +31,6 @@ class MockNoticeApiAdapter implements HttpClientAdapter {
 
   List<Map<String, dynamic>>? _inMemoryNotices;
 
-  /// Clears in-memory cache so the next GET re-seeds from the bundled JSON.
   void resetInMemoryState() {
     _inMemoryNotices = null;
   }
@@ -117,8 +108,6 @@ class MockNoticeApiAdapter implements HttpClientAdapter {
     final notices = await _ensureLoaded();
     final filter = options.queryParameters['filter'] as String?;
 
-    // To verify the Empty State via code as described in the brief,
-    // comment out the `filtered` assignment below and use `const []`:
     final filtered = filter == 'unread'
         ? notices.where((n) => n['is_read'] != true).toList()
         : notices;

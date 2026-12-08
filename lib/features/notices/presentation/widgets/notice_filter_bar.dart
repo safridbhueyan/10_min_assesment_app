@@ -30,22 +30,23 @@ class NoticeFilterBar extends StatelessWidget {
         readFilter == NoticeReadFilter.all && selectedCategory == null;
     final isUnreadSelected = readFilter == NoticeReadFilter.unread;
 
-    return Padding(
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      clipBehavior: Clip.none,
       padding: EdgeInsets.fromLTRB(
         spacing.lg,
         spacing.xs,
         spacing.lg,
         spacing.md,
       ),
-      child: Wrap(
-        spacing: spacing.sm,
-        runSpacing: spacing.sm,
+      child: Row(
         children: [
           _FilterPill(
             label: 'filter_all'.tr(),
             selected: isAllSelected,
             onTap: onSelectAll,
           ),
+          SizedBox(width: spacing.sm),
           _FilterPill(
             label: 'filter_unread'.tr(),
             selected: isUnreadSelected,
@@ -56,13 +57,15 @@ class NoticeFilterBar extends StatelessWidget {
             NoticeCategory.exams,
             NoticeCategory.classes,
             NoticeCategory.general,
-          ])
+          ]) ...[
+            SizedBox(width: spacing.sm),
             _FilterPill(
               label: category.localizationKey.tr(),
               icon: _iconForCategory(category),
               selected: selectedCategory == category,
               onTap: () => onToggleCategory(category),
             ),
+          ],
         ],
       ),
     );

@@ -278,3 +278,5 @@ All prompts used during development (one by one):
    > remove all the comments rom each files
 6. **Prompt 6**:
    > create me a structured readme of folder and over all project for github readme
+7. **Prompt 7**:
+   > make some design wise changes not too much and do 3 meaning ful commits

@@ -113,3 +113,4 @@ Prompts used during development (in order):
    > do it
 3. **Prompt 3**:
    > make the design bit more apealing
+# 10_min_assesment_app

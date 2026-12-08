@@ -1,0 +1,136 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM. Please join 5 minutes early with your geometry workbook ready.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে। জ্যামিতি খাতা নিয়ে ৫ মিনিট আগে যোগ দিন।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday. Regular schedules resume on Tuesday morning.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে। মঙ্গলবার সকাল থেকে নিয়মিত ক্লাস চলবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early and keep your student ID card handy.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন এবং স্টুডেন্ট আইডি কার্ড সাথে রাখুন।",
+      "published_at": "16:00:01",
+      "is_read": false,
+      "attachment_url": "https://school.example.edu/exams/model-test-2-guidelines.pdf",
+      "attachment_label_en": "Exam guidelines (PDF)",
+      "attachment_label_bn": "পরীক্ষার নির্দেশিকা (PDF)"
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes, smoother notice reading, and improved offline support.",
+      "body_bn": "সর্বশেষ ফিক্স, দ্রুত নোটিশ পড়া এবং উন্নত অফলাইন সাপোর্ট পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available in your course library along with the slide deck.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এবং স্লাইড এখন আপনার কোর্স লাইব্রেরিতে পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true,
+      "attachment_url": "https://school.example.edu/recordings/english-lecture-14",
+      "attachment_label_en": "Watch recording",
+      "attachment_label_bn": "রেকর্ডিং দেখুন"
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত হয়েছে",
+      "body_en": "The mid-term exam routine for all sections has been published. Check your room number and reporting time carefully.",
+      "body_bn": "সকল শাখার মিড-টার্ম পরীক্ষার রুটিন প্রকাশিত হয়েছে। আপনার রুম নম্বর এবং উপস্থিতির সময় ভালোভাবে দেখে নিন।",
+      "published_at": "08:30:00",
+      "is_read": false,
+      "attachment_url": "https://school.example.edu/exams/midterm-routine.pdf",
+      "attachment_label_en": "Mid-term routine (PDF)",
+      "attachment_label_bn": "মিড-টার্ম রুটিন (PDF)"
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যুক্ত হয়েছে",
+      "body_en": "An extra Physics doubt-clearing session has been added for Wednesday at 6 PM covering Chapter 4 numericals.",
+      "body_bn": "বুধবার সন্ধ্যা ৬টায় অধ্যায় ৪-এর গাণিতিক সমস্যা সমাধানের জন্য একটি অতিরিক্ত পদার্থবিজ্ঞান লাইভ ক্লাস যুক্ত করা হয়েছে।",
+      "published_at": "10:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "ফি পরিশোধের অনুস্মারক",
+      "body_en": "Monthly tuition fees for this term are due by the 15th. You can pay online through the student portal.",
+      "body_bn": "চলতি মাসের টিউশন ফি ১৫ তারিখের মধ্যে পরিশোধ করতে হবে। স্টুডেন্ট পোর্টালের মাধ্যমে অনলাইনে পরিশোধ করা যাবে।",
+      "published_at": "12:20:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "classes",
+      "title_en": "Chemistry lab group list",
+      "title_bn": "রসায়ন ল্যাব গ্রুপ তালিকা",
+      "body_en": "Lab partner assignments for Thursday's titration practical are posted. Please bring a lab coat and safety goggles.",
+      "body_bn": "বৃহস্পতিবারের টাইট্রেশন প্র্যাকটিক্যালের ল্যাব গ্রুপ তালিকা প্রকাশ করা হয়েছে। ল্যাব কোট ও চশমা সাথে আনুন।",
+      "published_at": "13:10:00",
+      "is_read": false,
+      "attachment_url": "https://school.example.edu/labs/chemistry-groups.pdf",
+      "attachment_label_en": "Lab group list",
+      "attachment_label_bn": "ল্যাব গ্রুপ তালিকা"
+    },
+    {
+      "id": "n_010",
+      "category": "exams",
+      "title_en": "Biology quiz syllabus updated",
+      "title_bn": "জীববিজ্ঞান কুইজের সিলেবাস হালনাগাদ",
+      "body_en": "Friday's short quiz will only cover Cell Division (Chapter 3). Plant Physiology has been moved to next week.",
+      "body_bn": "শুক্রবারের সংক্ষিপ্ত কুইজে শুধু কোষ বিভাজন (অধ্যায় ৩) থাকবে। উদ্ভিদ শারীরতত্ত্ব আগামী সপ্তাহে নেওয়া হবে।",
+      "published_at": "14:40:00",
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Library extended hours",
+      "title_bn": "লাইব্রেরির বর্ধিত সময়সূচি",
+      "body_en": "During exam preparation week, the main reading room will remain open until 8 PM from Sunday to Thursday.",
+      "body_bn": "পরীক্ষার প্রস্তুতি সপ্তাহে রবিবার থেকে বৃহস্পতিবার পর্যন্ত মূল পাঠকক্ষ রাত ৮টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "15:25:00",
+      "is_read": false
+    },
+    {
+      "id": "n_012",
+      "category": "classes",
+      "title_en": "Bangla essay submission deadline",
+      "title_bn": "বাংলা রচনা জমার শেষ সময়",
+      "body_en": "Submit your Bangla literature essay in the Assignments tab before 11:59 PM this Saturday.",
+      "body_bn": "আগামী শনিবার রাত ১১:৫৯-এর আগে অ্যাসাইনমেন্ট ট্যাবে আপনার বাংলা সাহিত্য রচনা জমা দিন।",
+      "published_at": "18:05:00",
+      "is_read": true
+    }
+  ]
+}

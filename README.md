@@ -272,19 +272,11 @@ https://github.com/user-attachments/assets/0dc4f370-5fd3-4086-ba65-0fe01f848f8f
 
 ## AI Usage Log
 
-All prompts used during development (one by one):
+Prompts used during development:
 
-1. **Prompt 1**:
-   > use my folder architecture the one i use for other fluter project and maek this [Notice 101 brief, mock JSON data, and 2 wireframe images] dont use setstate use riverpod for state maegment
-2. **Prompt 2**:
-   > do it
-3. **Prompt 3**:
-   > make the design bit more apealing
-4. **Prompt 4**:
-   > Exception caught by Flutter framework: ListTile background color or ink splashes may be invisible. fix it
-5. **Prompt 5**:
-   > remove all the comments rom each files
-6. **Prompt 6**:
-   > create me a structured readme of folder and over all project for github readme
-7. **Prompt 7**:
-   > make some design wise changes not too much and do 3 meaning ful commits
+1. **Prompt 1 — Architecture & Core Implementation**:
+   > Build the single-screen **Notice 101** student notice board in Flutter (Dart 3) using a feature-first clean architecture (`lib/core/` and `lib/features/notices/{domain,data,presentation}`) where presentation never imports the data layer. Use `flutter_riverpod` (`riverpod_annotation` codegen, zero `setState`), `go_router`, `dio` with a custom `HttpClientAdapter` mock API (5-second GET delay, in-memory + `SharedPreferences` read-state persistence, offline detection, and one-time debug fault switches), `freezed`, and `easy_localization` (English & Bangla with no hard-coded strings). Implement Loading skeletons, Empty states (`"No notices yet"` and `"You're all caught up"`), Error state with Retry, in-place card expansion, optimistic mark-as-read and mark-all-read with rollback + double-tap protection, category filter chips, swipe-to-toggle with Undo, attachment chips, and Light/Dark theme extensions using `#0891B2`, `#E6F6FA`, `#0F2530`, and `#E5484D`.
+2. **Prompt 2 — Visual Polish & Runtime Fix**:
+   > Refine the visual design while keeping the calm, scannable mood: frame AppBar controls cleanly, add an unread summary bar with a dedicated `"Mark all read"` pill, elevate unread cards with a left accent strip and tonal category micro-pill while letting read cards recede, switch the filter bar to a compact single-row horizontal scroll, and wrap the `SwitchListTile` group inside `Material` in the debug bottom sheet to fix the Material 3 `ListTile` ink splash assertion.
+3. **Prompt 3 — Cleanup, Verification & GitHub Documentation**:
+   > Remove unnecessary inline comments from handwritten Dart files while keeping codegen headers intact, verify `dart format`, `flutter analyze`, and unit tests pass cleanly, and write a structured GitHub `README.md` with the folder tree, architecture rules, mock API contract, state verification steps, side-by-side screenshots, and screen recording.

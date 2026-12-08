@@ -228,6 +228,20 @@ flutter test
 
 ## Screenshots & Screen Recording
 
+### Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="https://github.com/user-attachments/assets/2c6efd8a-8b8b-4b12-a611-debe0f71fc8b" width="180" alt="Screenshot 1" /></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/012e76b3-71de-4238-b94b-fe43cc0481cf" width="180" alt="Screenshot 2" /></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/46a8da15-7d08-49e8-a61d-7c71b593d072" width="180" alt="Screenshot 3" /></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/170ed8ca-d3bc-4c44-ae58-b86ffb602480" width="180" alt="Screenshot 4" /></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/2ad531a1-a837-4287-9574-564dad82e4a3" width="180" alt="Screenshot 5" /></td>
+  </tr>
+</table>
+
+### Screen Recording
+
 https://github.com/user-attachments/assets/0dc4f370-5fd3-4086-ba65-0fe01f848f8f
 
 ---

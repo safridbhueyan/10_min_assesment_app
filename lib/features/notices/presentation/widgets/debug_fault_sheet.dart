@@ -58,11 +58,12 @@ class DebugFaultSheet extends ConsumerWidget {
               ],
             ),
             SizedBox(height: spacing.lg),
-            Container(
-              decoration: BoxDecoration(
-                color: colors.surface,
+            Material(
+              color: colors.surface,
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(spacing.cardRadius),
-                border: Border.all(color: colors.borderRead),
+                side: BorderSide(color: colors.borderRead),
               ),
               child: Column(
                 children: [
